@@ -3,9 +3,9 @@ import HeroSection from "@/components/hero-section";
 import RanklistSection from "@/components/ranklist-section";
 import TrainingSection from "@/components/training-section";
 import AnnouncementsSection from "@/components/announcements-section";
+import BlogSection from "@/components/blog-section";
 import CalendarSection from "@/components/calendar-section";
 import IOISection from "@/components/ioi-section";
-import ContestsSection from "@/components/contests-section";
 import Footer from "@/components/footer";
 
 export default function Home() {
@@ -16,9 +16,9 @@ export default function Home() {
       <RanklistSection />
       <TrainingSection />
       <AnnouncementsSection />
+      <BlogSection />
       <CalendarSection />
       <IOISection />
-      <ContestsSection />
       <Footer />
     </div>
   );

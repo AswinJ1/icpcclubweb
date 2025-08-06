@@ -1,9 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { AlertCircle, Info, Calendar, Trophy } from "lucide-react";
+import { useLocation } from "wouter";
 import type { Announcement } from "@shared/schema";
+import MechanicalButton from "./mechanical-button";
 
 export default function AnnouncementsSection() {
+  const [, setLocation] = useLocation();
+  
   const { data: announcements = [], isLoading } = useQuery<Announcement[]>({
     queryKey: ["/api/announcements"],
   });
@@ -89,13 +93,13 @@ export default function AnnouncementsSection() {
                 <p className="font-mono text-sm mb-4">{announcement.content}</p>
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs">Posted by: {announcement.author}</span>
-                  <motion.button
-                    className="bg-black text-white px-4 py-2 border-2 border-black font-bold hover:bg-red-500 transition-colors"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                  <MechanicalButton
+                    onClick={() => setLocation(`/announcement/${announcement.id}`)}
+                    variant="black"
+                    size="sm"
                   >
                     READ MORE
-                  </motion.button>
+                  </MechanicalButton>
                 </div>
               </motion.div>
             ))}

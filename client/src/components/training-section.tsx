@@ -1,24 +1,30 @@
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { Play, Clock, User } from "lucide-react";
-import type { TrainingVideo, BlogPost } from "@shared/schema";
+import { Play, Clock, Filter } from "lucide-react";
+import type { TrainingVideo } from "@shared/schema";
 import YouTubePlayer from "./youtube-player";
+import MechanicalButton from "./mechanical-button";
 import { useState } from "react";
 
 export default function TrainingSection() {
   const [selectedVideoId, setSelectedVideoId] = useState<string>("dQw4w9WgXcQ");
   const [selectedVideoTitle, setSelectedVideoTitle] = useState<string>("Advanced Dynamic Programming Techniques");
+  const [activeCategory, setActiveCategory] = useState<string>("algorithms");
 
   const { data: trainingVideos = [], isLoading } = useQuery<TrainingVideo[]>({
     queryKey: ["/api/training/videos"],
   });
 
-  const { data: blogPosts = [] } = useQuery<BlogPost[]>({
-    queryKey: ["/api/blog/posts"],
-  });
+  const categories = [
+    { id: "algorithms", label: "ALGORITHMS", color: "gold" },
+    { id: "data_structures", label: "DATA STRUCTURES", color: "neon-green" },
+    { id: "dynamic_programming", label: "DYNAMIC PROGRAMMING", color: "electric-pink" },
+    { id: "graph_theory", label: "GRAPH THEORY", color: "bg-purple-500" },
+  ];
 
-  const algorithmVideos = trainingVideos.filter(video => video.category === "algorithms");
-  const dataStructureVideos = trainingVideos.filter(video => video.category === "data_structures");
+  const getFilteredVideos = () => {
+    return trainingVideos.filter(video => video.category === activeCategory);
+  };
 
   const playVideo = (videoId: string, title: string) => {
     setSelectedVideoId(videoId);
@@ -80,6 +86,34 @@ export default function TrainingSection() {
 
           {/* Training Categories */}
           <div className="space-y-6">
+            {/* Category Filter */}
+            <motion.div
+              className="bg-white border-4 border-black brutal-shadow p-4"
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <h3 className="font-black text-lg mb-4 flex items-center gap-2">
+                <Filter size={20} />
+                CATEGORIES
+              </h3>
+              <div className="grid grid-cols-1 gap-2">
+                {categories.map((category) => (
+                  <MechanicalButton
+                    key={category.id}
+                    onClick={() => setActiveCategory(category.id)}
+                    variant={activeCategory === category.id ? "electric-pink" : "white"}
+                    size="sm"
+                    className="w-full text-xs"
+                  >
+                    {category.label}
+                  </MechanicalButton>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Video List */}
             <motion.div
               className="bg-white border-4 border-black brutal-shadow p-6"
               initial={{ opacity: 0, x: 50 }}
@@ -87,9 +121,14 @@ export default function TrainingSection() {
               transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true }}
             >
-              <h3 className="font-black text-xl mb-4 gold text-black p-2 border-2 border-black">ALGORITHMS</h3>
+              <h3 className="font-black text-xl mb-4 p-2 border-2 border-black flex items-center justify-between">
+                <span className={`${categories.find(c => c.id === activeCategory)?.color || 'bg-gray-500'} text-black px-2 py-1`}>
+                  {categories.find(c => c.id === activeCategory)?.label}
+                </span>
+                <span className="font-mono text-sm">({getFilteredVideos().length} videos)</span>
+              </h3>
               <div className="space-y-2">
-                {algorithmVideos.map((video, index) => (
+                {getFilteredVideos().map((video, index) => (
                   <motion.div
                     key={video.id}
                     className="border-2 border-black p-3 hover:bg-yellow-400 transition-colors cursor-pointer"
@@ -109,83 +148,55 @@ export default function TrainingSection() {
                     </div>
                   </motion.div>
                 ))}
-              </div>
-            </motion.div>
-
-            <motion.div
-              className="bg-white border-4 border-black brutal-shadow p-6"
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              viewport={{ once: true }}
-            >
-              <h3 className="font-black text-xl mb-4 neon-green text-black p-2 border-2 border-black">DATA STRUCTURES</h3>
-              <div className="space-y-2">
-                {dataStructureVideos.map((video, index) => (
-                  <motion.div
-                    key={video.id}
-                    className="border-2 border-black p-3 hover:bg-green-200 transition-colors cursor-pointer"
-                    onClick={() => playVideo(video.youtubeId, video.title)}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    <div className="flex items-center">
-                      <Play className="text-red-500 mr-3" size={16} />
-                      <div>
-                        <p className="font-bold text-sm">{video.title}</p>
-                        <div className="flex items-center gap-2">
-                          <Clock size={12} />
-                          <p className="text-xs font-mono">{video.duration}</p>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
+                {getFilteredVideos().length === 0 && (
+                  <div className="text-center py-8 text-gray-500 font-mono">
+                    No videos available in this category
+                  </div>
+                )}
               </div>
             </motion.div>
           </div>
         </div>
 
-        {/* Blog Section */}
+        {/* Training Progress & Call to Action */}
         <motion.div
-          className="mt-16"
-          initial={{ opacity: 0, y: 50 }}
+          className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8"
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
           viewport={{ once: true }}
         >
-          <div className="bg-black text-white p-4 border-4 border-black mb-8">
-            <h3 className="font-black text-2xl">CODING BLOG</h3>
-            <p className="font-mono">// INSIGHTS FROM THE TRENCHES</p>
+          <div className="bg-white border-4 border-black brutal-shadow p-6">
+            <h3 className="font-black text-xl mb-4 neon-green text-black p-2 border-2 border-black">TRAINING STATS</h3>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center">
+                <span className="font-mono">Total Videos:</span>
+                <span className="font-black">{trainingVideos.length}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-mono">Categories:</span>
+                <span className="font-black">{categories.length}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-mono">Active Category:</span>
+                <span className="font-black">{categories.find(c => c.id === activeCategory)?.label}</span>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {blogPosts.map((post, index) => (
-              <motion.article
-                key={post.id}
-                className="bg-white border-4 border-black brutal-shadow hover-brutal transition-all duration-200"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <div className="electric-pink text-white p-4 border-b-4 border-black">
-                  <h4 className="font-black">{post.title}</h4>
-                </div>
-                <div className="p-6">
-                  <p className="font-mono text-sm mb-4">{post.excerpt}</p>
-                  <div className="flex justify-between items-center">
-                    <div className="flex items-center gap-2">
-                      <User size={12} />
-                      <span className="text-xs font-mono">by {post.author}</span>
-                    </div>
-                    <span className="text-xs font-mono">
-                      {new Date(post.createdAt!).toLocaleDateString()}
-                    </span>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
+          <div className="bg-white border-4 border-black brutal-shadow p-6">
+            <h3 className="font-black text-xl mb-4 gold text-black p-2 border-2 border-black">JOIN TRAINING</h3>
+            <p className="font-mono mb-4 text-sm">
+              Access our complete training library and join live sessions with expert instructors.
+            </p>
+            <MechanicalButton
+              onClick={() => alert("Training enrollment feature coming soon!")}
+              variant="electric-pink"
+              size="lg"
+              className="w-full"
+            >
+              ENROLL NOW
+            </MechanicalButton>
           </div>
         </motion.div>
       </div>

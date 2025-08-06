@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { Trophy, Medal, Award } from "lucide-react";
+import { Trophy, Medal, Award, ExternalLink } from "lucide-react";
 import type { CodeforcesUser } from "@shared/schema";
+import MechanicalButton from "./mechanical-button";
 
 export default function RanklistSection() {
   const { data: rankings = [], isLoading } = useQuery<CodeforcesUser[]>({
@@ -49,7 +50,7 @@ export default function RanklistSection() {
           viewport={{ once: true }}
         >
           <h2 className="text-5xl md:text-6xl font-black text-white mb-4 transform -rotate-1 heading-brutal">
-            CODEFORCES RANKLIST
+            CLUB MEMBER RANKINGS
           </h2>
           <div className="bg-white text-black p-4 border-4 border-black brutal-shadow inline-block">
             <p className="font-mono text-lg">// AMRITA WARRIORS ON CF</p>
@@ -101,9 +102,20 @@ export default function RanklistSection() {
                       </div>
                     </td>
                     <td className="border-2 border-black p-4">
-                      <div className="flex items-center">
-                        <div className={`w-4 h-4 mr-2 ${getRankColor(user.rating).replace('text-', 'bg-')}`}></div>
-                        <span className="font-mono font-bold">{user.handle}</span>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center">
+                          <div className={`w-4 h-4 mr-2 ${getRankColor(user.rating).replace('text-', 'bg-')}`}></div>
+                          <span className="font-mono font-bold">{user.handle}</span>
+                        </div>
+                        <MechanicalButton
+                          onClick={() => window.open(`https://codeforces.com/profile/${user.handle}`, '_blank')}
+                          variant="black"
+                          size="sm"
+                          className="text-xs"
+                        >
+                          <ExternalLink size={12} />
+                          VIEW PROFILE
+                        </MechanicalButton>
                       </div>
                     </td>
                     <td className={`border-2 border-black p-4 font-black ${getRankColor(user.rating)}`}>
@@ -119,13 +131,14 @@ export default function RanklistSection() {
           </div>
 
           <div className="mt-8 flex justify-center">
-            <motion.button
-              className="bg-black text-white px-6 py-3 border-4 border-black font-bold brutal-shadow hover:bg-electric-pink transition-all duration-200"
-              whileHover={{ y: -2 }}
-              whileTap={{ y: 0 }}
+            <MechanicalButton
+              onClick={() => window.open('https://codeforces.com', '_blank')}
+              variant="black"
+              size="lg"
             >
-              LOAD MORE WARRIORS
-            </motion.button>
+              VIEW ON CODEFORCES
+              <ExternalLink size={20} />
+            </MechanicalButton>
           </div>
         </motion.div>
       </div>

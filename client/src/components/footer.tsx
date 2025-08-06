@@ -112,7 +112,7 @@ export default function Footer() {
                       className={`hover:text-${section.color.split(' ')[0]} transition-colors flex items-center gap-2`}
                     >
                       {link.name}
-                      {link.external && <ExternalLink size={12} />}
+                      {'external' in link && link.external && <ExternalLink size={12} />}
                     </button>
                   </motion.li>
                 ))}

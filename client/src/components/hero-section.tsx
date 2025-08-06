@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { useLocation } from "wouter";
+import MechanicalButton from "./mechanical-button";
 
 export default function HeroSection() {
   const parallaxRef = useRef<HTMLDivElement>(null);
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -97,22 +100,32 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5, duration: 0.6 }}
         >
-          <motion.button
-            className="electric-pink text-white px-8 py-4 border-4 border-black font-black text-xl brutal-shadow hover-brutal"
-            whileHover={{ y: -2 }}
-            whileTap={{ y: 0 }}
+          <MechanicalButton
             onClick={() => document.querySelector("#ranklist")?.scrollIntoView({ behavior: "smooth" })}
+            variant="electric-pink"
+            size="lg"
+            className="text-xl"
           >
             JOIN THE REVOLUTION
-          </motion.button>
-          <motion.button
-            className="bg-white text-black px-8 py-4 border-4 border-black font-black text-xl brutal-shadow hover:bg-neon-green transition-all duration-200"
-            whileHover={{ y: -2 }}
-            whileTap={{ y: 0 }}
+          </MechanicalButton>
+          
+          <MechanicalButton
             onClick={() => document.querySelector("#ranklist")?.scrollIntoView({ behavior: "smooth" })}
+            variant="white"
+            size="lg"
+            className="text-xl"
           >
             VIEW RANKINGS
-          </motion.button>
+          </MechanicalButton>
+          
+          <MechanicalButton
+            onClick={() => setLocation("/live-contests")}
+            variant="neon-green"
+            size="lg"
+            className="text-xl"
+          >
+            LIVE CONTESTS
+          </MechanicalButton>
         </motion.div>
       </div>
     </section>

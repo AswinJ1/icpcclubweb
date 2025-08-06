@@ -122,7 +122,12 @@ export class MemStorage implements IStorage {
 
     cfUsers.forEach(user => {
       const id = randomUUID();
-      const cfUser: CodeforcesUser = { ...user, id };
+      const cfUser: CodeforcesUser = { 
+        ...user, 
+        id,
+        lastOnlineTime: new Date(2024, 0, 10),
+        registrationTime: new Date(2023, 5, 15)
+      };
       this.codeforcesUsers.set(user.handle, cfUser);
     });
 
@@ -190,7 +195,13 @@ export class MemStorage implements IStorage {
 
     ioiVideos.forEach(video => {
       const id = randomUUID();
-      const ioiVideo: IoiVideo = { ...video, id, createdAt: new Date() };
+      const ioiVideo: IoiVideo = { 
+        ...video, 
+        id, 
+        createdAt: new Date(),
+        problemYear: video.problemYear || null,
+        problemName: video.problemName || null
+      };
       this.ioiVideos.set(id, ioiVideo);
     });
 
@@ -268,7 +279,14 @@ export class MemStorage implements IStorage {
 
     contests.forEach(contest => {
       const id = randomUUID();
-      const cont: Contest = { ...contest, id, createdAt: new Date() };
+      const cont: Contest = { 
+        ...contest, 
+        id, 
+        createdAt: new Date(),
+        codeforcesGymId: null,
+        maxParticipants: contest.maxParticipants || null,
+        currentParticipants: contest.currentParticipants || 0
+      };
       this.contests.set(id, cont);
     });
 
@@ -294,7 +312,12 @@ export class MemStorage implements IStorage {
 
     events.forEach(event => {
       const id = randomUUID();
-      const calEvent: CalendarEvent = { ...event, id, createdAt: new Date() };
+      const calEvent: CalendarEvent = { 
+        ...event, 
+        id, 
+        createdAt: new Date(),
+        location: null
+      };
       this.calendarEvents.set(id, calEvent);
     });
   }
@@ -326,7 +349,19 @@ export class MemStorage implements IStorage {
 
   async createCodeforcesUser(user: InsertCodeforcesUser): Promise<CodeforcesUser> {
     const id = randomUUID();
-    const cfUser: CodeforcesUser = { ...user, id };
+    const cfUser: CodeforcesUser = { 
+      ...user, 
+      id,
+      rating: user.rating || 0,
+      maxRating: user.maxRating || 0,
+      rank: user.rank || "unrated",
+      maxRank: user.maxRank || "unrated",
+      problemsSolved: user.problemsSolved || 0,
+      isAmritaStudent: user.isAmritaStudent !== undefined ? user.isAmritaStudent : true,
+      lastOnlineTime: user.lastOnlineTime || null,
+      registrationTime: user.registrationTime || null,
+      lastContest: user.lastContest || null
+    };
     this.codeforcesUsers.set(user.handle, cfUser);
     return cfUser;
   }
@@ -334,7 +369,7 @@ export class MemStorage implements IStorage {
   async updateCodeforcesUser(handle: string, updates: Partial<CodeforcesUser>): Promise<CodeforcesUser | undefined> {
     const user = this.codeforcesUsers.get(handle);
     if (!user) return undefined;
-    const updatedUser = { ...user, ...updates };
+    const updatedUser = { ...user, ...updates } as CodeforcesUser;
     this.codeforcesUsers.set(handle, updatedUser);
     return updatedUser;
   }
@@ -352,7 +387,15 @@ export class MemStorage implements IStorage {
 
   async createTrainingVideo(video: InsertTrainingVideo): Promise<TrainingVideo> {
     const id = randomUUID();
-    const trainingVideo: TrainingVideo = { ...video, id, createdAt: new Date() };
+    const trainingVideo: TrainingVideo = { 
+      ...video, 
+      id, 
+      createdAt: new Date(),
+      duration: video.duration || null,
+      description: video.description || null,
+      instructor: video.instructor || null,
+      tags: Array.isArray(video.tags) ? video.tags : null
+    };
     this.trainingVideos.set(id, trainingVideo);
     return trainingVideo;
   }
@@ -366,7 +409,16 @@ export class MemStorage implements IStorage {
 
   async createIoiVideo(video: InsertIoiVideo): Promise<IoiVideo> {
     const id = randomUUID();
-    const ioiVideo: IoiVideo = { ...video, id, createdAt: new Date() };
+    const ioiVideo: IoiVideo = { 
+      ...video, 
+      id, 
+      createdAt: new Date(),
+      duration: video.duration || null,
+      description: video.description || null,
+      tags: Array.isArray(video.tags) ? video.tags : null,
+      problemYear: video.problemYear || null,
+      problemName: video.problemName || null
+    };
     this.ioiVideos.set(id, ioiVideo);
     return ioiVideo;
   }
@@ -386,7 +438,12 @@ export class MemStorage implements IStorage {
 
   async createAnnouncement(announcement: InsertAnnouncement): Promise<Announcement> {
     const id = randomUUID();
-    const ann: Announcement = { ...announcement, id, createdAt: new Date() };
+    const ann: Announcement = { 
+      ...announcement, 
+      id, 
+      createdAt: new Date(),
+      isVisible: announcement.isVisible !== undefined ? announcement.isVisible : true
+    };
     this.announcements.set(id, ann);
     return ann;
   }
@@ -406,7 +463,12 @@ export class MemStorage implements IStorage {
 
   async createBlogPost(post: InsertBlogPost): Promise<BlogPost> {
     const id = randomUUID();
-    const blogPost: BlogPost = { ...post, id, createdAt: new Date() };
+    const blogPost: BlogPost = { 
+      ...post, 
+      id, 
+      createdAt: new Date(),
+      isPublished: post.isPublished !== undefined ? post.isPublished : false
+    };
     this.blogPosts.set(id, blogPost);
     return blogPost;
   }
@@ -431,7 +493,16 @@ export class MemStorage implements IStorage {
 
   async createContest(contest: InsertContest): Promise<Contest> {
     const id = randomUUID();
-    const cont: Contest = { ...contest, id, createdAt: new Date() };
+    const cont: Contest = { 
+      ...contest, 
+      id, 
+      createdAt: new Date(),
+      description: contest.description || null,
+      maxParticipants: contest.maxParticipants || null,
+      currentParticipants: contest.currentParticipants || 0,
+      codeforcesGymId: contest.codeforcesGymId || null,
+      isActive: contest.isActive !== undefined ? contest.isActive : false
+    };
     this.contests.set(id, cont);
     return cont;
   }
@@ -452,7 +523,14 @@ export class MemStorage implements IStorage {
 
   async createCalendarEvent(event: InsertCalendarEvent): Promise<CalendarEvent> {
     const id = randomUUID();
-    const calEvent: CalendarEvent = { ...event, id, createdAt: new Date() };
+    const calEvent: CalendarEvent = { 
+      ...event, 
+      id, 
+      createdAt: new Date(),
+      description: event.description || null,
+      location: event.location || null,
+      isAllDay: event.isAllDay !== undefined ? event.isAllDay : false
+    };
     this.calendarEvents.set(id, calEvent);
     return calEvent;
   }
