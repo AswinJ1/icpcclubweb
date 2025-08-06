@@ -1,0 +1,317 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+  
+  /* Neo-brutalism colors */
+  --electric-pink: hsl(340, 100%, 50%);
+  --neon-green: hsl(151, 100%, 50%);
+  --gold: hsl(51, 100%, 50%);
+  --brutal-black: hsl(0, 0%, 0%);
+  --brutal-white: hsl(0, 0%, 100%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .brutal-shadow {
+    box-shadow: 8px 8px 0px 0px #000000;
+  }
+
+  .brutal-shadow-sm {
+    box-shadow: 4px 4px 0px 0px #000000;
+  }
+
+  .brutal-shadow-lg {
+    box-shadow: 12px 12px 0px 0px #000000;
+  }
+
+  .electric-pink {
+    background-color: var(--electric-pink);
+  }
+
+  .neon-green {
+    background-color: var(--neon-green);
+  }
+
+  .gold {
+    background-color: var(--gold);
+  }
+
+  .text-electric-pink {
+    color: var(--electric-pink);
+  }
+
+  .text-neon-green {
+    color: var(--neon-green);
+  }
+
+  .text-gold {
+    color: var(--gold);
+  }
+
+  .border-brutal {
+    border: 4px solid var(--brutal-black);
+  }
+
+  .border-brutal-white {
+    border: 4px solid var(--brutal-white);
+  }
+
+  .hover-brutal {
+    transition: all 0.2s ease-out;
+  }
+
+  .hover-brutal:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 10px 10px 0px 0px #000000;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--brutal-white);
+    border: 2px solid var(--brutal-black);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--electric-pink);
+    border: 2px solid var(--brutal-black);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-green);
+  }
+
+  /* Animation keyframes */
+  @keyframes brutal-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes brutal-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+  }
+
+  .animate-brutal-bounce {
+    animation: brutal-bounce 2s infinite;
+  }
+
+  .animate-brutal-shake {
+    animation: brutal-shake 0.5s ease-in-out;
+  }
+
+  /* Neo-brutalism button styles */
+  .btn-brutal {
+    @apply font-black text-lg px-6 py-3 border-4 border-black transition-all duration-200;
+    box-shadow: 4px 4px 0px 0px #000000;
+  }
+
+  .btn-brutal:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px #000000;
+  }
+
+  .btn-brutal:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px #000000;
+  }
+
+  /* Card styles */
+  .card-brutal {
+    @apply bg-white border-4 border-black;
+    box-shadow: 8px 8px 0px 0px #000000;
+  }
+
+  .card-brutal:hover {
+    box-shadow: 12px 12px 0px 0px #000000;
+  }
+
+  /* Typography */
+  .heading-brutal {
+    @apply font-black tracking-tight;
+    text-shadow: 2px 2px 0px #000000;
+  }
+}
+
+/* Loading animations */
+@keyframes loading-dots {
+  0%, 20% { opacity: 0; }
+  50% { opacity: 1; }
+  80%, 100% { opacity: 0; }
+}
+
+.loading-dots span {
+  animation: loading-dots 1.4s infinite;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Responsive design helpers */
+@media (max-width: 768px) {
+  .brutal-shadow {
+    box-shadow: 4px 4px 0px 0px #000000;
+  }
+  
+  .brutal-shadow-lg {
+    box-shadow: 6px 6px 0px 0px #000000;
+  }
+  
+  .btn-brutal {
+    @apply text-base px-4 py-2;
+  }
+}
+
+/* Calendar specific styles */
+.calendar-day {
+  min-height: 6rem;
+  position: relative;
+}
+
+.calendar-event {
+  @apply text-xs font-mono bg-black text-white px-1 py-0.5 rounded-none border border-white;
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  right: 2px;
+}
+
+/* Contest standings table */
+.standings-table {
+  @apply w-full border-4 border-black;
+}
+
+.standings-table th,
+.standings-table td {
+  @apply border-2 border-black p-2 text-left;
+}
+
+.standings-table th {
+  @apply bg-black text-white font-black;
+}
+
+.standings-table tr:hover {
+  @apply bg-yellow-400 transition-colors duration-200;
+}
+
+/* Video player container */
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 4px solid #000000;
+}
+
+/* Announcement badges */
+.badge-urgent {
+  @apply bg-red-500 text-white;
+}
+
+.badge-info {
+  @apply bg-blue-500 text-white;
+}
+
+.badge-event {
+  @apply bg-green-500 text-white;
+}
+
+.badge-contest {
+  @apply bg-purple-500 text-white;
+}
+
+/* Mobile navigation */
+@media (max-width: 768px) {
+  .mobile-nav {
+    @apply fixed inset-0 bg-white z-50 transform transition-transform duration-300;
+  }
+  
+  .mobile-nav.closed {
+    transform: translateX(-100%);
+  }
+  
+  .mobile-nav.open {
+    transform: translateX(0);
+  }
+}
