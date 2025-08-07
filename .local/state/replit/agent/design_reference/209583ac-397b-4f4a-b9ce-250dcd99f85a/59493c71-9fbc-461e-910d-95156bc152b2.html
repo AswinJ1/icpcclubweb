@@ -1,0 +1,1122 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amrita ICPC Club - Neo Brutalist Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'electric-pink': '#FF0066',
+                        'neon-green': '#00FF88',
+                        'gold': '#FFD700'
+                    },
+                    fontFamily: {
+                        'mono': ['JetBrains Mono', 'monospace'],
+                        'sans': ['Inter', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'brutal': '8px 8px 0px 0px #000000',
+                        'brutal-sm': '4px 4px 0px 0px #000000',
+                        'brutal-lg': '12px 12px 0px 0px #000000'
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-white text-black font-sans overflow-x-hidden">
+    
+    <!-- Navigation -->
+    <!-- @COMPONENT: Navigation [fixed header with brutal styling] -->
+    <nav class="fixed top-0 w-full bg-white border-b-4 border-black z-50 shadow-brutal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="bg-black text-white px-4 py-2 font-black text-xl">
+                        AMRITA ICPC
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-0">
+                        <a href="#ranklist" class="nav-link bg-electric-pink text-white px-4 py-2 border-4 border-black font-bold hover:bg-black hover:text-electric-pink transition-all duration-200">RANKLIST</a>
+                        <a href="#training" class="nav-link bg-white text-black px-4 py-2 border-4 border-black font-bold hover:bg-neon-green transition-all duration-200">TRAINING</a>
+                        <a href="#announcements" class="nav-link bg-white text-black px-4 py-2 border-4 border-black font-bold hover:bg-gold transition-all duration-200">NEWS</a>
+                        <a href="#calendar" class="nav-link bg-white text-black px-4 py-2 border-4 border-black font-bold hover:bg-electric-pink hover:text-white transition-all duration-200">CALENDAR</a>
+                        <a href="#ioi" class="nav-link bg-neon-green text-black px-4 py-2 border-4 border-black font-bold hover:bg-black hover:text-neon-green transition-all duration-200">IOI</a>
+                        <a href="#contests" class="nav-link bg-gold text-black px-4 py-2 border-4 border-black font-bold hover:bg-electric-pink hover:text-white transition-all duration-200">CONTESTS</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="mobile-menu-btn bg-black text-white p-2 border-4 border-black">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div class="mobile-menu hidden md:hidden bg-white border-t-4 border-black">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#ranklist" class="block px-3 py-2 border-2 border-black font-bold bg-electric-pink text-white">RANKLIST</a>
+                <a href="#training" class="block px-3 py-2 border-2 border-black font-bold">TRAINING</a>
+                <a href="#announcements" class="block px-3 py-2 border-2 border-black font-bold">NEWS</a>
+                <a href="#calendar" class="block px-3 py-2 border-2 border-black font-bold">CALENDAR</a>
+                <a href="#ioi" class="block px-3 py-2 border-2 border-black font-bold">IOI</a>
+                <a href="#contests" class="block px-3 py-2 border-2 border-black font-bold">CONTESTS</a>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- Hero Section -->
+    <!-- @COMPONENT: HeroSection [parallax background with brutal typography] -->
+    <section class="hero-section min-h-screen bg-white flex items-center justify-center pt-16 relative overflow-hidden">
+        <div class="parallax-bg absolute inset-0 opacity-10">
+            <!-- A geometric pattern of scattered mathematical symbols and code snippets -->
+            <div class="absolute inset-0 bg-repeat" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22><text x=%2210%22 y=%2230%22 font-family=%22monospace%22 font-size=%2220%22 fill=%22%23000%22>{'}</text><text x=%2260%22 y=%2270%22 font-family=%22monospace%22 font-size=%2215%22 fill=%22%23000%22>∑</text><text x=%2230%22 y=%2280%22 font-family=%22monospace%22 font-size=%2218%22 fill=%22%23000%22>λ</text></svg>'); background-size: 200px 200px;"></div>
+        </div>
+        <div class="text-center z-10 max-w-4xl mx-auto px-4">
+            <div class="hero-title">
+                <h1 class="text-6xl md:text-8xl lg:text-9xl font-black mb-8 leading-none">
+                    <span class="block bg-black text-white px-4 py-2 transform -rotate-2 shadow-brutal-lg">AMRITA</span>
+                    <span class="block bg-electric-pink text-white px-4 py-2 transform rotate-1 shadow-brutal-lg mt-4">ICPC</span>
+                    <span class="block bg-neon-green text-black px-4 py-2 transform -rotate-1 shadow-brutal-lg mt-4">CLUB</span>
+                </h1>
+            </div>
+            <div class="bg-white border-8 border-black p-8 shadow-brutal-lg transform rotate-1 mt-12">
+                <p class="text-2xl md:text-3xl font-bold">
+                    COMPETITIVE PROGRAMMING • TRAINING • CONTESTS
+                </p>
+                <p class="text-lg mt-4 font-mono">
+                    // WHERE ALGORITHMS MEET AMBITION
+                </p>
+            </div>
+            <div class="mt-12 flex flex-wrap justify-center gap-4">
+                <button class="bg-electric-pink text-white px-8 py-4 border-4 border-black font-black text-xl shadow-brutal hover:shadow-brutal-lg transform hover:-translate-y-1 transition-all duration-200">
+                    JOIN THE REVOLUTION
+                </button>
+                <button class="bg-white text-black px-8 py-4 border-4 border-black font-black text-xl shadow-brutal hover:bg-neon-green transition-all duration-200">
+                    VIEW RANKINGS
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- Codeforces Ranklist Section -->
+    <!-- @COMPONENT: RanklistSection [displays Amrita students Codeforces rankings] -->
+    <section id="ranklist" class="py-20 bg-electric-pink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-6xl font-black text-white mb-4 transform -rotate-1">
+                    CODEFORCES RANKLIST
+                </h2>
+                <div class="bg-white text-black p-4 border-4 border-black shadow-brutal inline-block">
+                    <p class="font-mono text-lg">// AMRITA WARRIORS ON CF</p>
+                </div>
+            </div>
+            
+            <div class="bg-white border-8 border-black shadow-brutal-lg p-8">
+                <div class="flex justify-between items-center mb-8">
+                    <div class="bg-black text-white px-4 py-2 font-bold">
+                        LIVE RANKINGS
+                    </div>
+                    <div class="bg-neon-green text-black px-4 py-2 border-2 border-black font-mono">
+                        Last Updated: <span data-bind="lastUpdate">2024-01-15 14:30</span>
+                    </div>
+                </div>
+                
+                <!-- @STATE: rankings:array = [] -->
+                <div class="overflow-x-auto">
+                    <table class="w-full border-4 border-black">
+                        <thead>
+                            <tr class="bg-black text-white">
+                                <th class="border-2 border-white p-4 text-left font-black">RANK</th>
+                                <th class="border-2 border-white p-4 text-left font-black">HANDLE</th>
+                                <th class="border-2 border-white p-4 text-left font-black">RATING</th>
+                                <th class="border-2 border-white p-4 text-left font-black">MAX RATING</th>
+                                <th class="border-2 border-white p-4 text-left font-black">LAST CONTEST</th>
+                                <th class="border-2 border-white p-4 text-left font-black">PROBLEMS SOLVED</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- @MAP: rankings.map((user, index) => ( -->
+                            <tr class="border-2 border-black hover:bg-gold transition-colors duration-200" data-mock="true">
+                                <td class="border-2 border-black p-4 font-black text-xl">1</td>
+                                <td class="border-2 border-black p-4">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-red-500 mr-2"></div>
+                                        <span class="font-mono font-bold" data-bind="user.handle">amrita_coder_1</span>
+                                    </div>
+                                </td>
+                                <td class="border-2 border-black p-4 font-black text-red-600">2341</td>
+                                <td class="border-2 border-black p-4 font-mono">2456</td>
+                                <td class="border-2 border-black p-4 font-mono">2024-01-10</td>
+                                <td class="border-2 border-black p-4 font-black">1247</td>
+                            </tr>
+                            <tr class="border-2 border-black hover:bg-gold transition-colors duration-200" data-mock="true">
+                                <td class="border-2 border-black p-4 font-black text-xl">2</td>
+                                <td class="border-2 border-black p-4">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-orange-500 mr-2"></div>
+                                        <span class="font-mono font-bold" data-bind="user.handle">amrita_solver_2</span>
+                                    </div>
+                                </td>
+                                <td class="border-2 border-black p-4 font-black text-orange-600">1987</td>
+                                <td class="border-2 border-black p-4 font-mono">2123</td>
+                                <td class="border-2 border-black p-4 font-mono">2024-01-12</td>
+                                <td class="border-2 border-black p-4 font-black">892</td>
+                            </tr>
+                            <tr class="border-2 border-black hover:bg-gold transition-colors duration-200" data-mock="true">
+                                <td class="border-2 border-black p-4 font-black text-xl">3</td>
+                                <td class="border-2 border-black p-4">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-purple-500 mr-2"></div>
+                                        <span class="font-mono font-bold" data-bind="user.handle">amrita_ninja_3</span>
+                                    </div>
+                                </td>
+                                <td class="border-2 border-black p-4 font-black text-purple-600">1756</td>
+                                <td class="border-2 border-black p-4 font-mono">1834</td>
+                                <td class="border-2 border-black p-4 font-mono">2024-01-08</td>
+                                <td class="border-2 border-black p-4 font-black">634</td>
+                            </tr>
+                            <!-- @END_MAP )) -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-8 flex justify-center">
+                    <button class="bg-black text-white px-6 py-3 border-4 border-black font-bold shadow-brutal hover:bg-electric-pink transition-all duration-200" data-event="click:loadMoreRankings">
+                        LOAD MORE WARRIORS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: RanklistSection -->
+
+    <!-- Training Section -->
+    <!-- @COMPONENT: TrainingSection [YouTube video embedding for training content] -->
+    <section id="training" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-6xl font-black text-black mb-4 transform rotate-1">
+                    TRAINING ZONE
+                </h2>
+                <div class="bg-neon-green text-black p-4 border-4 border-black shadow-brutal inline-block">
+                    <p class="font-mono text-lg">// LEVEL UP YOUR SKILLS</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Featured Video -->
+                <div class="lg:col-span-2">
+                    <div class="bg-black border-8 border-black shadow-brutal-lg">
+                        <div class="bg-electric-pink text-white p-4 border-b-4 border-black">
+                            <h3 class="font-black text-xl">FEATURED TRAINING</h3>
+                        </div>
+                        <div class="aspect-video bg-gray-900 relative">
+                            <!-- @FUNCTIONALITY: Embed YouTube video player with playlist functionality -->
+                            <div class="absolute inset-0 flex items-center justify-center text-white">
+                                <div class="text-center">
+                                    <i class="fas fa-play-circle text-6xl mb-4 text-electric-pink"></i>
+                                    <p class="font-mono" data-mock="true">Dynamic Programming Mastery</p>
+                                    <p class="text-sm mt-2" data-mock="true">Advanced Techniques • 45:30</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-white border-t-4 border-black">
+                            <h4 class="font-black text-lg mb-2" data-bind="video.title">Advanced Dynamic Programming Techniques</h4>
+                            <p class="font-mono text-sm" data-bind="video.description">Master the art of DP optimization with memoization, tabulation, and space complexity reduction...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Training Categories -->
+                <div class="space-y-6">
+                    <div class="bg-white border-4 border-black shadow-brutal p-6">
+                        <h3 class="font-black text-xl mb-4 bg-gold text-black p-2 border-2 border-black">ALGORITHMS</h3>
+                        <div class="space-y-2">
+                            <!-- @MAP: algorithmVideos.map(video => ( -->
+                            <div class="training-item border-2 border-black p-3 hover:bg-gold transition-colors cursor-pointer" data-mock="true">
+                                <div class="flex items-center">
+                                    <i class="fas fa-play text-electric-pink mr-3"></i>
+                                    <div>
+                                        <p class="font-bold text-sm" data-bind="video.title">Graph Theory Basics</p>
+                                        <p class="text-xs font-mono" data-bind="video.duration">23:45</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="training-item border-2 border-black p-3 hover:bg-gold transition-colors cursor-pointer" data-mock="true">
+                                <div class="flex items-center">
+                                    <i class="fas fa-play text-electric-pink mr-3"></i>
+                                    <div>
+                                        <p class="font-bold text-sm" data-bind="video.title">Binary Search Deep Dive</p>
+                                        <p class="text-xs font-mono" data-bind="video.duration">18:32</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="training-item border-2 border-black p-3 hover:bg-gold transition-colors cursor-pointer" data-mock="true">
+                                <div class="flex items-center">
+                                    <i class="fas fa-play text-electric-pink mr-3"></i>
+                                    <div>
+                                        <p class="font-bold text-sm" data-bind="video.title">Segment Trees Explained</p>
+                                        <p class="text-xs font-mono" data-bind="video.duration">35:17</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-4 border-black shadow-brutal p-6">
+                        <h3 class="font-black text-xl mb-4 bg-neon-green text-black p-2 border-2 border-black">DATA STRUCTURES</h3>
+                        <div class="space-y-2">
+                            <!-- @MAP: dataStructureVideos.map(video => ( -->
+                            <div class="training-item border-2 border-black p-3 hover:bg-neon-green transition-colors cursor-pointer" data-mock="true">
+                                <div class="flex items-center">
+                                    <i class="fas fa-play text-electric-pink mr-3"></i>
+                                    <div>
+                                        <p class="font-bold text-sm" data-bind="video.title">Advanced Trees</p>
+                                        <p class="text-xs font-mono" data-bind="video.duration">42:11</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="training-item border-2 border-black p-3 hover:bg-neon-green transition-colors cursor-pointer" data-mock="true">
+                                <div class="flex items-center">
+                                    <i class="fas fa-play text-electric-pink mr-3"></i>
+                                    <div>
+                                        <p class="font-bold text-sm" data-bind="video.title">Hash Maps Mastery</p>
+                                        <p class="text-xs font-mono" data-bind="video.duration">28:09</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Section -->
+            <div class="mt-16">
+                <div class="bg-black text-white p-4 border-4 border-black mb-8">
+                    <h3 class="font-black text-2xl">CODING BLOG</h3>
+                    <p class="font-mono">// INSIGHTS FROM THE TRENCHES</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- @MAP: blogPosts.map(post => ( -->
+                    <article class="bg-white border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-200" data-mock="true">
+                        <div class="bg-electric-pink text-white p-4 border-b-4 border-black">
+                            <h4 class="font-black" data-bind="post.title">How I Reached Expert on CF</h4>
+                        </div>
+                        <div class="p-6">
+                            <p class="font-mono text-sm mb-4" data-bind="post.excerpt">Journey from newbie to expert: strategies, practice routines, and mindset shifts that made the difference...</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-mono" data-bind="post.author">by code_warrior</span>
+                                <span class="text-xs font-mono" data-bind="post.date">Jan 12, 2024</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="bg-white border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-200" data-mock="true">
+                        <div class="bg-neon-green text-black p-4 border-b-4 border-black">
+                            <h4 class="font-black" data-bind="post.title">Contest Strategy Guide</h4>
+                        </div>
+                        <div class="p-6">
+                            <p class="font-mono text-sm mb-4" data-bind="post.excerpt">Time management, problem selection, and debugging techniques for competitive programming contests...</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-mono" data-bind="post.author">by algo_master</span>
+                                <span class="text-xs font-mono" data-bind="post.date">Jan 10, 2024</span>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: TrainingSection -->
+
+    <!-- Announcements Section -->
+    <!-- @COMPONENT: AnnouncementSection [dynamic announcements display] -->
+    <section id="announcements" class="py-20 bg-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-6xl font-black text-black mb-4 transform -rotate-2">
+                    ANNOUNCEMENTS
+                </h2>
+                <div class="bg-black text-white p-4 border-4 border-black shadow-brutal inline-block">
+                    <p class="font-mono text-lg">// STAY IN THE LOOP</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Latest Announcements -->
+                <div class="space-y-6">
+                    <!-- @MAP: announcements.map(announcement => ( -->
+                    <div class="bg-white border-4 border-black shadow-brutal p-6" data-mock="true">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="bg-electric-pink text-white px-3 py-1 border-2 border-black font-bold text-sm">
+                                URGENT
+                            </div>
+                            <span class="font-mono text-sm" data-bind="announcement.date">Jan 15, 2024</span>
+                        </div>
+                        <h3 class="font-black text-xl mb-3" data-bind="announcement.title">ICPC Regionals Registration Open</h3>
+                        <p class="font-mono text-sm mb-4" data-bind="announcement.content">
+                            Registration for ICPC Asia Amritapuri Regional 2024 is now open. Teams must register before January 30th. 
+                            Check eligibility criteria and prepare your documentation.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs" data-bind="announcement.author">Posted by: admin</span>
+                            <button class="bg-black text-white px-4 py-2 border-2 border-black font-bold hover:bg-electric-pink transition-colors">
+                                READ MORE
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-4 border-black shadow-brutal p-6" data-mock="true">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="bg-neon-green text-black px-3 py-1 border-2 border-black font-bold text-sm">
+                                INFO
+                            </div>
+                            <span class="font-mono text-sm" data-bind="announcement.date">Jan 12, 2024</span>
+                        </div>
+                        <h3 class="font-black text-xl mb-3" data-bind="announcement.title">Weekly Contest Schedule Updated</h3>
+                        <p class="font-mono text-sm mb-4" data-bind="announcement.content">
+                            Our weekly practice contests are now scheduled for every Saturday at 8 PM IST. 
+                            Join us for 2.5 hours of intensive problem solving!
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs" data-bind="announcement.author">Posted by: contest_admin</span>
+                            <button class="bg-black text-white px-4 py-2 border-2 border-black font-bold hover:bg-neon-green hover:text-black transition-colors">
+                                READ MORE
+                            </button>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+
+                <!-- Quick Updates & Stats -->
+                <div class="space-y-6">
+                    <div class="bg-white border-4 border-black shadow-brutal p-6">
+                        <h3 class="font-black text-xl mb-4 bg-black text-white p-2 border-2 border-black">QUICK STATS</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center bg-electric-pink text-white p-4 border-2 border-black">
+                                <div class="font-black text-3xl" data-bind="stats.activeMembers">127</div>
+                                <div class="font-mono text-sm">ACTIVE MEMBERS</div>
+                            </div>
+                            <div class="text-center bg-neon-green text-black p-4 border-2 border-black">
+                                <div class="font-black text-3xl" data-bind="stats.contestsThisMonth">8</div>
+                                <div class="font-mono text-sm">CONTESTS THIS MONTH</div>
+                            </div>
+                            <div class="text-center bg-gold text-black p-4 border-2 border-black">
+                                <div class="font-black text-3xl" data-bind="stats.problemsSolved">2,847</div>
+                                <div class="font-mono text-sm">PROBLEMS SOLVED</div>
+                            </div>
+                            <div class="text-center bg-white text-black p-4 border-2 border-black">
+                                <div class="font-black text-3xl" data-bind="stats.averageRating">1,456</div>
+                                <div class="font-mono text-sm">AVG RATING</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-4 border-black shadow-brutal p-6">
+                        <h3 class="font-black text-xl mb-4 bg-electric-pink text-white p-2 border-2 border-black">UPCOMING EVENTS</h3>
+                        <div class="space-y-3">
+                            <!-- @MAP: upcomingEvents.map(event => ( -->
+                            <div class="border-2 border-black p-3 hover:bg-gold transition-colors" data-mock="true">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-bold" data-bind="event.title">Weekly Practice Contest #15</h4>
+                                        <p class="font-mono text-xs" data-bind="event.description">3 hours • All levels welcome</p>
+                                    </div>
+                                    <span class="font-mono text-xs bg-black text-white px-2 py-1" data-bind="event.date">Jan 20</span>
+                                </div>
+                            </div>
+                            <div class="border-2 border-black p-3 hover:bg-gold transition-colors" data-mock="true">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-bold" data-bind="event.title">DP Workshop</h4>
+                                        <p class="font-mono text-xs" data-bind="event.description">Advanced techniques session</p>
+                                    </div>
+                                    <span class="font-mono text-xs bg-black text-white px-2 py-1" data-bind="event.date">Jan 25</span>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AnnouncementSection -->
+
+    <!-- Calendar Section -->
+    <!-- @COMPONENT: CalendarSection [embedded calendar functionality] -->
+    <section id="calendar" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-6xl font-black text-black mb-4 transform rotate-2">
+                    CALENDAR
+                </h2>
+                <div class="bg-electric-pink text-white p-4 border-4 border-black shadow-brutal inline-block">
+                    <p class="font-mono text-lg">// NEVER MISS AN EVENT</p>
+                </div>
+            </div>
+
+            <div class="bg-white border-8 border-black shadow-brutal-lg">
+                <div class="bg-black text-white p-4 border-b-4 border-black flex justify-between items-center">
+                    <h3 class="font-black text-xl">JANUARY 2024</h3>
+                    <div class="flex space-x-2">
+                        <button class="bg-electric-pink px-3 py-1 border-2 border-white font-bold hover:bg-white hover:text-black">‹</button>
+                        <button class="bg-electric-pink px-3 py-1 border-2 border-white font-bold hover:bg-white hover:text-black">›</button>
+                    </div>
+                </div>
+                
+                <!-- @FUNCTIONALITY: Integrate with Google Calendar or similar calendar API -->
+                <div class="p-6">
+                    <!-- Calendar Grid -->
+                    <div class="grid grid-cols-7 gap-1 mb-4">
+                        <div class="bg-gold text-black p-3 text-center font-black border-2 border-black">SUN</div>
+                        <div class="bg-gold text-black p-3 text-center font-black border-2 border-black">MON</div>
+                        <div class="bg-gold text-black p-3 text-center font-black border-2 border-black">TUE</div>
+                        <div class="bg-gold text-black p-3 text-center font-black border-2 border-black">WED</div>
+                        <div class="bg-gold text-black p-3 text-center font-black border-2 border-black">THU</div>
+                        <div class="bg-gold text-black p-3 text-center font-black border-2 border-black">FRI</div>
+                        <div class="bg-gold text-black p-3 text-center font-black border-2 border-black">SAT</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-7 gap-1">
+                        <!-- @MAP: calendarDays.map(day => ( -->
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="font-bold mb-1">1</div>
+                        </div>
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="font-bold mb-1">2</div>
+                        </div>
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="font-bold mb-1">3</div>
+                        </div>
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="font-bold mb-1">4</div>
+                        </div>
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="font-bold mb-1">5</div>
+                        </div>
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="font-bold mb-1">6</div>
+                        </div>
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 bg-neon-green hover:bg-green-200 transition-colors" data-mock="true">
+                            <div class="font-bold mb-1">7</div>
+                            <div class="text-xs font-mono bg-black text-white px-1">Contest</div>
+                        </div>
+                        <!-- Event days with highlights -->
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="font-bold mb-1">8</div>
+                        </div>
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="font-bold mb-1">9</div>
+                        </div>
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="font-bold mb-1">10</div>
+                        </div>
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="font-bold mb-1">11</div>
+                        </div>
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="font-bold mb-1">12</div>
+                        </div>
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="font-bold mb-1">13</div>
+                        </div>
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 bg-electric-pink text-white hover:bg-pink-400 transition-colors" data-mock="true">
+                            <div class="font-bold mb-1">14</div>
+                            <div class="text-xs font-mono bg-black text-white px-1">Workshop</div>
+                        </div>
+                        <!-- Continue pattern for rest of month -->
+                        <div class="calendar-day border-2 border-black min-h-24 p-2 bg-black text-white" data-mock="true">
+                            <div class="font-bold mb-1">15</div>
+                            <div class="text-xs font-mono bg-electric-pink px-1">TODAY</div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Legend -->
+            <div class="mt-8 bg-white border-4 border-black shadow-brutal p-6">
+                <h3 class="font-black text-xl mb-4">EVENT TYPES</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="flex items-center">
+                        <div class="w-4 h-4 bg-neon-green border-2 border-black mr-2"></div>
+                        <span class="font-mono text-sm">Contests</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-4 h-4 bg-electric-pink border-2 border-black mr-2"></div>
+                        <span class="font-mono text-sm">Workshops</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-4 h-4 bg-gold border-2 border-black mr-2"></div>
+                        <span class="font-mono text-sm">Meetings</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-4 h-4 bg-black border-2 border-black mr-2"></div>
+                        <span class="font-mono text-sm">Deadlines</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CalendarSection -->
+
+    <!-- IOI Section -->
+    <!-- @COMPONENT: IOISection [IOI training videos and resources] -->
+    <section id="ioi" class="py-20 bg-neon-green">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-6xl font-black text-black mb-4 transform -rotate-1">
+                    IOI ZONE
+                </h2>
+                <div class="bg-black text-white p-4 border-4 border-black shadow-brutal inline-block">
+                    <p class="font-mono text-lg">// INTERNATIONAL OLYMPIAD PREP</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Featured IOI Content -->
+                <div class="space-y-6">
+                    <div class="bg-white border-6 border-black shadow-brutal-lg">
+                        <div class="bg-black text-white p-4 border-b-4 border-black">
+                            <h3 class="font-black text-xl">FEATURED IOI TRAINING</h3>
+                        </div>
+                        <div class="aspect-video bg-gray-900 relative">
+                            <!-- @FUNCTIONALITY: Embed IOI training videos from YouTube -->
+                            <div class="absolute inset-0 flex items-center justify-center text-white">
+                                <div class="text-center">
+                                    <i class="fas fa-play-circle text-6xl mb-4 text-neon-green"></i>
+                                    <p class="font-mono" data-mock="true">IOI 2023 Problem Analysis</p>
+                                    <p class="text-sm mt-2" data-mock="true">Problem A: Dungeons Game • 52:15</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-black text-lg mb-2" data-bind="video.title">IOI 2023 Problem Walkthrough</h4>
+                            <p class="font-mono text-sm mb-4" data-bind="video.description">
+                                Complete analysis of the Dungeons Game problem from IOI 2023. 
+                                Learn the solution approach, implementation details, and optimization techniques.
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <span class="bg-electric-pink text-white px-2 py-1 border-2 border-black font-bold text-xs">EXPERT LEVEL</span>
+                                <span class="font-mono text-sm" data-bind="video.instructor">by IOI_Master</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- IOI Problem Categories -->
+                    <div class="bg-white border-4 border-black shadow-brutal p-6">
+                        <h3 class="font-black text-xl mb-4 bg-electric-pink text-white p-2 border-2 border-black">PROBLEM CATEGORIES</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-black text-white p-3 border-2 border-black text-center font-bold hover:bg-electric-pink transition-colors cursor-pointer">
+                                GRAPH THEORY
+                            </div>
+                            <div class="bg-black text-white p-3 border-2 border-black text-center font-bold hover:bg-electric-pink transition-colors cursor-pointer">
+                                DYNAMIC PROGRAMMING
+                            </div>
+                            <div class="bg-black text-white p-3 border-2 border-black text-center font-bold hover:bg-electric-pink transition-colors cursor-pointer">
+                                GEOMETRY
+                            </div>
+                            <div class="bg-black text-white p-3 border-2 border-black text-center font-bold hover:bg-electric-pink transition-colors cursor-pointer">
+                                DATA STRUCTURES
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IOI Training Library -->
+                <div class="space-y-6">
+                    <div class="bg-white border-4 border-black shadow-brutal p-6">
+                        <h3 class="font-black text-xl mb-4 bg-gold text-black p-2 border-2 border-black">TRAINING LIBRARY</h3>
+                        <div class="space-y-3">
+                            <!-- @MAP: ioiVideos.map(video => ( -->
+                            <div class="ioi-video-item border-2 border-black p-4 hover:bg-gold transition-colors cursor-pointer" data-mock="true">
+                                <div class="flex items-start">
+                                    <div class="bg-electric-pink text-white p-2 mr-4 border-2 border-black">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold mb-1" data-bind="video.title">Advanced Segment Tree Operations</h4>
+                                        <p class="font-mono text-xs mb-2" data-bind="video.description">Lazy propagation, range updates, and complex queries</p>
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-mono text-xs" data-bind="video.duration">Duration: 48:32</span>
+                                            <span class="bg-black text-white px-2 py-1 text-xs font-bold" data-bind="video.difficulty">HARD</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ioi-video-item border-2 border-black p-4 hover:bg-gold transition-colors cursor-pointer" data-mock="true">
+                                <div class="flex items-start">
+                                    <div class="bg-electric-pink text-white p-2 mr-4 border-2 border-black">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold mb-1" data-bind="video.title">Network Flow Algorithms</h4>
+                                        <p class="font-mono text-xs mb-2" data-bind="video.description">Max flow, min cut, and practical applications</p>
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-mono text-xs" data-bind="video.duration">Duration: 36:45</span>
+                                            <span class="bg-black text-white px-2 py-1 text-xs font-bold" data-bind="video.difficulty">EXPERT</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ioi-video-item border-2 border-black p-4 hover:bg-gold transition-colors cursor-pointer" data-mock="true">
+                                <div class="flex items-start">
+                                    <div class="bg-electric-pink text-white p-2 mr-4 border-2 border-black">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold mb-1" data-bind="video.title">Computational Geometry Basics</h4>
+                                        <p class="font-mono text-xs mb-2" data-bind="video.description">Points, lines, polygons, and geometric algorithms</p>
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-mono text-xs" data-bind="video.duration">Duration: 42:18</span>
+                                            <span class="bg-neon-green text-black px-2 py-1 text-xs font-bold" data-bind="video.difficulty">MEDIUM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+
+                    <!-- IOI Statistics -->
+                    <div class="bg-white border-4 border-black shadow-brutal p-6">
+                        <h3 class="font-black text-xl mb-4 bg-neon-green text-black p-2 border-2 border-black">IOI PREP STATS</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center border-b-2 border-black pb-2">
+                                <span class="font-mono">Training Videos Watched</span>
+                                <span class="font-black text-electric-pink" data-bind="stats.videosWatched">47</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b-2 border-black pb-2">
+                                <span class="font-mono">IOI Problems Solved</span>
+                                <span class="font-black text-electric-pink" data-bind="stats.problemsSolved">23</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b-2 border-black pb-2">
+                                <span class="font-mono">Practice Sessions</span>
+                                <span class="font-black text-electric-pink" data-bind="stats.practiceSessions">156</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-mono">Average Score</span>
+                                <span class="font-black text-electric-pink" data-bind="stats.averageScore">78.5%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: IOISection -->
+
+    <!-- Contests Section -->
+    <!-- @COMPONENT: ContestsSection [Codeforces gym contests with live standings] -->
+    <section id="contests" class="py-20 bg-black text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-6xl font-black text-white mb-4 transform rotate-1">
+                    LIVE CONTESTS
+                </h2>
+                <div class="bg-electric-pink text-white p-4 border-4 border-white shadow-brutal inline-block">
+                    <p class="font-mono text-lg">// BATTLE IN REAL TIME</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Active Contest -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white text-black border-6 border-white shadow-brutal-lg">
+                        <div class="bg-electric-pink text-white p-4 border-b-4 border-white">
+                            <div class="flex justify-between items-center">
+                                <h3 class="font-black text-xl">ACTIVE CONTEST</h3>
+                                <div class="bg-black text-white px-3 py-1 border-2 border-white font-mono text-sm">
+                                    LIVE
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Contest Header -->
+                        <div class="p-6 border-b-4 border-black">
+                            <h4 class="font-black text-2xl mb-2" data-bind="contest.title">Amrita Weekly Contest #15</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                                <div class="bg-neon-green text-black p-3 border-2 border-black">
+                                    <div class="font-black text-xl" data-bind="contest.timeLeft">02:34:17</div>
+                                    <div class="font-mono text-xs">TIME LEFT</div>
+                                </div>
+                                <div class="bg-gold text-black p-3 border-2 border-black">
+                                    <div class="font-black text-xl" data-bind="contest.participants">89</div>
+                                    <div class="font-mono text-xs">PARTICIPANTS</div>
+                                </div>
+                                <div class="bg-white text-black p-3 border-2 border-black">
+                                    <div class="font-black text-xl" data-bind="contest.problems">6</div>
+                                    <div class="font-mono text-xs">PROBLEMS</div>
+                                </div>
+                                <div class="bg-electric-pink text-white p-3 border-2 border-black">
+                                    <div class="font-black text-xl" data-bind="contest.submissions">542</div>
+                                    <div class="font-mono text-xs">SUBMISSIONS</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Standings -->
+                        <!-- @FUNCTIONALITY: Real-time standings integration with Codeforces API -->
+                        <div class="p-6">
+                            <h5 class="font-black text-xl mb-4 bg-black text-white p-2 border-2 border-black">LIVE STANDINGS</h5>
+                            <div class="overflow-x-auto">
+                                <table class="w-full border-4 border-black">
+                                    <thead>
+                                        <tr class="bg-black text-white">
+                                            <th class="border-2 border-white p-2 text-left font-black">RANK</th>
+                                            <th class="border-2 border-white p-2 text-left font-black">PARTICIPANT</th>
+                                            <th class="border-2 border-white p-2 text-left font-black">SCORE</th>
+                                            <th class="border-2 border-white p-2 text-left font-black">A</th>
+                                            <th class="border-2 border-white p-2 text-left font-black">B</th>
+                                            <th class="border-2 border-white p-2 text-left font-black">C</th>
+                                            <th class="border-2 border-white p-2 text-left font-black">D</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- @MAP: liveStandings.map((participant, index) => ( -->
+                                        <tr class="border-2 border-black hover:bg-neon-green transition-colors" data-mock="true">
+                                            <td class="border-2 border-black p-2 font-black">1</td>
+                                            <td class="border-2 border-black p-2 font-mono" data-bind="participant.handle">amrita_speed_demon</td>
+                                            <td class="border-2 border-black p-2 font-black text-electric-pink">387</td>
+                                            <td class="border-2 border-black p-2 text-center">
+                                                <span class="bg-neon-green text-black px-2 py-1 text-xs font-bold">AC</span>
+                                            </td>
+                                            <td class="border-2 border-black p-2 text-center">
+                                                <span class="bg-neon-green text-black px-2 py-1 text-xs font-bold">AC</span>
+                                            </td>
+                                            <td class="border-2 border-black p-2 text-center">
+                                                <span class="bg-neon-green text-black px-2 py-1 text-xs font-bold">AC</span>
+                                            </td>
+                                            <td class="border-2 border-black p-2 text-center">
+                                                <span class="bg-electric-pink text-white px-2 py-1 text-xs font-bold">WA</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="border-2 border-black hover:bg-neon-green transition-colors" data-mock="true">
+                                            <td class="border-2 border-black p-2 font-black">2</td>
+                                            <td class="border-2 border-black p-2 font-mono" data-bind="participant.handle">code_ninja_2024</td>
+                                            <td class="border-2 border-black p-2 font-black text-electric-pink">321</td>
+                                            <td class="border-2 border-black p-2 text-center">
+                                                <span class="bg-neon-green text-black px-2 py-1 text-xs font-bold">AC</span>
+                                            </td>
+                                            <td class="border-2 border-black p-2 text-center">
+                                                <span class="bg-neon-green text-black px-2 py-1 text-xs font-bold">AC</span>
+                                            </td>
+                                            <td class="border-2 border-black p-2 text-center">
+                                                <span class="bg-gold text-black px-2 py-1 text-xs font-bold">TLE</span>
+                                            </td>
+                                            <td class="border-2 border-black p-2 text-center">-</td>
+                                        </tr>
+                                        <!-- @END_MAP )) -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contest Sidebar -->
+                <div class="space-y-6">
+                    <!-- Upcoming Contests -->
+                    <div class="bg-white text-black border-4 border-white shadow-brutal p-6">
+                        <h3 class="font-black text-xl mb-4 bg-gold text-black p-2 border-2 border-black">UPCOMING</h3>
+                        <div class="space-y-3">
+                            <!-- @MAP: upcomingContests.map(contest => ( -->
+                            <div class="border-2 border-black p-3 hover:bg-gold transition-colors" data-mock="true">
+                                <h4 class="font-bold mb-1" data-bind="contest.title">IOI Practice Round #3</h4>
+                                <p class="font-mono text-xs mb-2" data-bind="contest.time">Jan 22, 2024 • 8:00 PM</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-mono" data-bind="contest.duration">3 hours</span>
+                                    <button class="bg-electric-pink text-white px-2 py-1 text-xs font-bold border border-black">REGISTER</button>
+                                </div>
+                            </div>
+                            <div class="border-2 border-black p-3 hover:bg-gold transition-colors" data-mock="true">
+                                <h4 class="font-bold mb-1" data-bind="contest.title">Speed Programming Challenge</h4>
+                                <p class="font-mono text-xs mb-2" data-bind="contest.time">Jan 25, 2024 • 7:00 PM</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-mono" data-bind="contest.duration">1.5 hours</span>
+                                    <button class="bg-neon-green text-black px-2 py-1 text-xs font-bold border border-black">REGISTER</button>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+
+                    <!-- Contest Statistics -->
+                    <div class="bg-white text-black border-4 border-white shadow-brutal p-6">
+                        <h3 class="font-black text-xl mb-4 bg-electric-pink text-white p-2 border-2 border-black">CONTEST STATS</h3>
+                        <div class="space-y-4">
+                            <div class="text-center bg-neon-green text-black p-3 border-2 border-black">
+                                <div class="font-black text-2xl" data-bind="stats.totalContests">47</div>
+                                <div class="font-mono text-sm">CONTESTS HOSTED</div>
+                            </div>
+                            <div class="text-center bg-gold text-black p-3 border-2 border-black">
+                                <div class="font-black text-2xl" data-bind="stats.averageParticipants">83</div>
+                                <div class="font-mono text-sm">AVG PARTICIPANTS</div>
+                            </div>
+                            <div class="text-center bg-white text-black p-3 border-2 border-black">
+                                <div class="font-black text-2xl" data-bind="stats.problemsCreated">156</div>
+                                <div class="font-mono text-sm">PROBLEMS CREATED</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="bg-white text-black border-4 border-white shadow-brutal p-6">
+                        <h3 class="font-black text-xl mb-4 bg-black text-white p-2 border-2 border-black">QUICK ACTIONS</h3>
+                        <div class="space-y-3">
+                            <button class="w-full bg-electric-pink text-white p-3 border-2 border-black font-bold hover:bg-white hover:text-black transition-colors">
+                                CREATE CONTEST
+                            </button>
+                            <button class="w-full bg-neon-green text-black p-3 border-2 border-black font-bold hover:bg-black hover:text-white transition-colors">
+                                VIEW ALL CONTESTS
+                            </button>
+                            <button class="w-full bg-gold text-black p-3 border-2 border-black font-bold hover:bg-electric-pink hover:text-white transition-colors">
+                                CONTEST ANALYTICS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ContestsSection -->
+
+    <!-- Footer -->
+    <!-- @COMPONENT: Footer [site footer with links and info] -->
+    <footer class="bg-white border-t-8 border-black py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="bg-black text-white p-4 border-4 border-black shadow-brutal mb-6">
+                        <h3 class="font-black text-2xl">AMRITA ICPC CLUB</h3>
+                        <p class="font-mono text-sm mt-2">// CODING THE FUTURE</p>
+                    </div>
+                    <p class="font-mono text-sm mb-4">
+                        Empowering students through competitive programming. Join our community of 
+                        problem solvers and algorithm enthusiasts.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-electric-pink text-white p-3 border-2 border-black hover:bg-black transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="bg-neon-green text-black p-3 border-2 border-black hover:bg-black hover:text-white transition-colors">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" class="bg-gold text-black p-3 border-2 border-black hover:bg-black hover:text-white transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-black text-lg mb-4 bg-electric-pink text-white p-2 border-2 border-black">QUICK LINKS</h4>
+                    <ul class="space-y-2 font-mono text-sm">
+                        <li><a href="#ranklist" class="hover:text-electric-pink transition-colors">Rankings</a></li>
+                        <li><a href="#training" class="hover:text-electric-pink transition-colors">Training</a></li>
+                        <li><a href="#announcements" class="hover:text-electric-pink transition-colors">News</a></li>
+                        <li><a href="#calendar" class="hover:text-electric-pink transition-colors">Calendar</a></li>
+                        <li><a href="#ioi" class="hover:text-electric-pink transition-colors">IOI Prep</a></li>
+                        <li><a href="#contests" class="hover:text-electric-pink transition-colors">Contests</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-black text-lg mb-4 bg-neon-green text-black p-2 border-2 border-black">RESOURCES</h4>
+                    <ul class="space-y-2 font-mono text-sm">
+                        <li><a href="#" class="hover:text-neon-green transition-colors">Codeforces</a></li>
+                        <li><a href="#" class="hover:text-neon-green transition-colors">AtCoder</a></li>
+                        <li><a href="#" class="hover:text-neon-green transition-colors">CodeChef</a></li>
+                        <li><a href="#" class="hover:text-neon-green transition-colors">USACO</a></li>
+                        <li><a href="#" class="hover:text-neon-green transition-colors">CP Algorithms</a></li>
+                        <li><a href="#" class="hover:text-neon-green transition-colors">ICPC Archive</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t-4 border-black">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="font-mono text-sm">&copy; 2024 Amrita ICPC Club. All rights reserved.</p>
+                    <p class="font-mono text-sm mt-2 md:mt-0">Built with 💀 and Neo-Brutalism</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        
+        (function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // Smooth scrolling for navigation links
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // GSAP Animations
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero title animation
+            gsap.timeline()
+                .from('.hero-title span', {
+                    duration: 1,
+                    y: 100,
+                    opacity: 0,
+                    rotation: 10,
+                    stagger: 0.2,
+                    ease: "back.out(1.7)"
+                });
+
+            // Parallax effect for hero background
+            gsap.to('.parallax-bg', {
+                yPercent: -50,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: '.hero-section',
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+
+            // Section title animations
+            gsap.utils.toArray('section h2').forEach(title => {
+                gsap.from(title, {
+                    scrollTrigger: {
+                        trigger: title,
+                        start: "top 80%",
+                        end: "bottom 20%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    rotation: 5,
+                    duration: 0.8,
+                    ease: "back.out(1.7)"
+                });
+            });
+
+            // Card hover animations
+            const cards = document.querySelectorAll('.shadow-brutal, .shadow-brutal-lg');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    gsap.to(this, {
+                        duration: 0.3,
+                        scale: 1.02,
+                        rotation: Math.random() * 4 - 2,
+                        ease: "power2.out"
+                    });
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    gsap.to(this, {
+                        duration: 0.3,
+                        scale: 1,
+                        rotation: 0,
+                        ease: "power2.out"
+                    });
+                });
+            });
+
+            // Live contest timer simulation
+            function updateContestTimer() {
+                const timerElement = document.querySelector('[data-bind="contest.timeLeft"]');
+                if (timerElement) {
+                    // Simulate countdown
+                    const currentTime = timerElement.textContent;
+                    // TODO: Implement actual countdown logic
+                }
+            }
+
+            // Initialize timer updates
+            setInterval(updateContestTimer, 1000);
+
+            // Training video interactions
+            const trainingItems = document.querySelectorAll('.training-item, .ioi-video-item');
+            trainingItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // TODO: Implement video player functionality
+                    gsap.to(this, {
+                        duration: 0.2,
+                        scale: 0.98,
+                        ease: "power2.out",
+                        yoyo: true,
+                        repeat: 1
+                    });
+                });
+            });
+
+            // Calendar interactions
+            const calendarDays = document.querySelectorAll('.calendar-day');
+            calendarDays.forEach(day => {
+                day.addEventListener('click', function() {
+                    // TODO: Implement calendar event handling
+                    gsap.to(this, {
+                        duration: 0.3,
+                        backgroundColor: '#FF0066',
+                        color: '#FFFFFF',
+                        ease: "power2.out"
+                    });
+                });
+            });
+
+            // Navbar color change on scroll
+            let lastScrollTop = 0;
+            window.addEventListener('scroll', function() {
+                const nav = document.querySelector('nav');
+                const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (currentScroll > 100) {
+                    nav.style.backgroundColor = '#000000';
+                    nav.style.color = '#FFFFFF';
+                } else {
+                    nav.style.backgroundColor = '#FFFFFF';
+                    nav.style.color = '#000000';
+                }
+                
+                lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+            });
+
+        })();
+    </script>
+</body>
+</html>
